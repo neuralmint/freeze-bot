@@ -28,8 +28,8 @@ funds were used.
 > Published text:
 > `1,234.56 $USDT should have gone through #Monero $XMR. Learn more at getmonero.org`
 >
-> Repository: `<PUBLIC_REPO_URL>` (MIT)
-> Commit: `<COMMIT_SHA>`
+> Repository: `https://github.com/neuralmint/freeze-bot` (MIT)
+> Commit: `2c436b26098dfe7e517422a591c8859eba45681b`
 >
 > Verification: `pytest` → **243 passed** (all RPC/HTTP mocked; no network,
 > no funds). Docker image builds and `freeze-bot --check-config` runs
@@ -41,16 +41,16 @@ funds were used.
 > named Nostr and Mastodon; both are implemented. The OP's typos ("trough",
 > "Lean more") are corrected to match comment 6162.
 >
-> Hosting: <LIVE_STATUS_URL_IF_DEPLOYED> — or the included runbook lets anyone
-> run it. I have not deployed a public instance as part of this submission.
+> Hosting: not deployed; the included runbook lets anyone run it. I have not
+> deployed a public instance as part of this submission.
 
 ## Artifact links
 
 | Artifact | Location |
 |---|---|
-| Source repository | `<PUBLIC_REPO_URL>` (to be created by claimant) |
-| Commit | `<COMMIT_SHA>` |
-| README / acceptance mapping | `<PUBLIC_REPO_URL>#acceptance-criteria-mapping` |
+| Source repository | `https://github.com/neuralmint/freeze-bot` (to be created by claimant) |
+| Commit | `2c436b26098dfe7e517422a591c8859eba45681b` |
+| README / acceptance mapping | `https://github.com/neuralmint/freeze-bot#acceptance-criteria-mapping` |
 | Evidence recovery | `docs/bounty-99-evidence.md` |
 | Test evidence | `STATUS.md` §5 |
 | Hosting runbook | `README.md#hosting-runbook` |
@@ -60,7 +60,7 @@ funds were used.
 
 - [ ] Publish the directory as a public MIT repository; confirm no `.env`,
       database, `.venv`, or secret is committed.
-- [ ] Replace `<PUBLIC_REPO_URL>` and `<COMMIT_SHA>` above.
+- [ ] Replace `https://github.com/neuralmint/freeze-bot` and `2c436b26098dfe7e517422a591c8859eba45681b` above.
 - [ ] Re-run `pytest` and `docker build` on the published commit.
 - [ ] Decide whether to include a live hosted instance/status URL. If yes,
       deploy per the runbook with dedicated credentials and a funded RPC plan.
