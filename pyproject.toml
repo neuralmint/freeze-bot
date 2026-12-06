@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "freeze-interactions-bot"
+version = "1.0.0"
+description = "Multi-chain censored/frozen token notifier for Monero Bounties #99"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+dependencies = [
+  "pycryptodome>=3.19",
+]
+
+[project.optional-dependencies]
+nostr = ["websockets>=12"]
+dev = ["pytest>=8", "pytest-cov>=5"]
+
+[project.scripts]
+freeze-bot = "freeze_bot.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

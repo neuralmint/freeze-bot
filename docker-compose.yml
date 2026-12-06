@@ -1,0 +1,32 @@
+services:
+  freeze-bot:
+    build: .
+    image: freeze-interactions-bot:local
+    env_file:
+      - .env
+    volumes:
+      - freeze-state:/data
+    ports:
+      - "8080:8080"
+    restart: unless-stopped
+    stop_grace_period: 30s
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - |
+          import os, urllib.request
+          port = os.environ.get("HEALTH_PORT", "8080")
+          try:
+              r = urllib.request.urlopen(f"http://127.0.0.1:{port}/readyz", timeout=4)
+              raise SystemExit(0 if r.status == 200 else 1)
+          except Exception:
+              raise SystemExit(1)
+      interval: 30s
+      timeout: 5s
+      start_period: 60s
+      retries: 3
+
+volumes:
+  freeze-state:
